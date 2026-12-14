@@ -1,0 +1,29 @@
+{
+  "name": "p-005-notes",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first sessions, tasks, notes and habits. Optional MS account to sync devices.",
+  "license": "AGPL-3.0-or-later",
+  "author": {
+    "name": "MS — Sabri"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "eslint src tests scripts && node --test \"tests/**/*.test.mjs\"",
+    "lint": "eslint src tests scripts",
+    "package": "node scripts/build.mjs && node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "bootstrap": "^5.3.3",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "rtlcss": "^4.3.0",
+    "sass": "^1.83.0"
+  }
+}
