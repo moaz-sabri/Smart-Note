@@ -2,7 +2,7 @@
   "name": "foundation/p-005-notes",
   "description": "Notes",
   "type": "project",
-  "license": "MIT",
+  "license": "proprietary",
   "require": {
     "ext-mbstring": "*",
     "ext-pdo": "*",

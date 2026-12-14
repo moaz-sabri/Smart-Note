@@ -30,7 +30,7 @@ const TABS = ["today", "tasks", "sessions", "notes", "habits", "reports"];
 // The guide topic behind each page's "?".
 const TIPS = { today: "start", tasks: "tasks", sessions: "sessions", notes: "notes", habits: "habits", reports: "reports", settings: "data" };
 // Targets of the manifest shortcuts.
-const QUICK = { "new-session": freeSessionForm, "new-task": taskForm, "new-note": noteForm };
+const QUICK = new Map([["new-session", freeSessionForm], ["new-task", taskForm], ["new-note", noteForm]]);
 const appTheme = createTheme();
 const SYNC_DELAY = 2000;
 const SYNC_EVERY = 60000;
@@ -59,7 +59,7 @@ async function boot() {
     const idle = () => !document.querySelector("dialog[open]");
     const current = () => {
         const name = location.hash.slice(1).split("/")[0];
-        return PAGES[name] ? name : "today";
+        return Object.hasOwn(PAGES, name) ? name : "today";
     };
 
     function applyAppearance() {
@@ -84,7 +84,7 @@ async function boot() {
             link.setAttribute("aria-label", t(page));
             link.classList.toggle("active", name === page);
         }
-        const content = [PAGES[name](ctx)].flat(Infinity).filter(Boolean);
+        const content = [typeof PAGES[name] === "function" && PAGES[name](ctx)].flat(Infinity).filter(Boolean);
         const toolbar = content[0]?.classList.contains("page-actions") && content.shift();
         document.getElementById("main").replaceChildren(
             h("div.page-head", {}, h("h1.h4", {}, t(name)), TIPS[name] && tip(TIPS[name]), toolbar), ...content);
@@ -183,7 +183,7 @@ async function boot() {
     ctx.autoBackup = autoBackup;
     await ctx.refresh();
     const quick = () => {
-        const action = QUICK[location.hash.slice(1)];
+        const action = QUICK.get(location.hash.slice(1));
         if (!action) return;
         history.replaceState(null, "", "#today");
         ctx.render();

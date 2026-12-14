@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Local-first sessions, tasks, notes and habits. Optional MS account to sync devices.",
-  "license": "AGPL-3.0-or-later",
+  "license": "SEE LICENSE IN LICENSE",
   "author": {
     "name": "MS — Sabri"
   },
